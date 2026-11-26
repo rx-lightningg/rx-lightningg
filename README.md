@@ -1,9 +1,13 @@
 <!-- RX LIGHTNING ⚡ — GitHub Profile README -->
 
 <div align="center">
+  <h1>⚡ 雷光 · RX LIGHTNING ⚡</h1>
+  <p>
+    <code>AI ENGINEER</code> • <code>FULL-STACK & GAME BUILDER</code> • <code>PORTRAIT ARTIST</code>
+  </p>
+</div>
 
 <!-- Anime / Cyber-HUD Banner -->
-<img src="https://capsule-render.vercel.app/api?type=waving&color=0:0f172a,50:1e1b4b,100:38bdf8&height=210&section=header&text=%E9%9B%B7%E5%85%89%20%C2%B7%20RX%20LIGHTNING&fontSize=44&fontColor=38bdf8&fontAlignY=38&desc=AI%20Engineer%20%E2%80%A2%20Full-Stack%20%26%20Game%20Builder%20%E2%80%A2%20Portrait%20Artist&descSize=16&descAlignY=58&descColor=e2e8f0&animation=fadeIn" width="100%" alt="雷光 · RX LIGHTNING Banner" />
 
 <!-- Animated Typing Status -->
 <a href="https://github.com/rx-lightningg">
