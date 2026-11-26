@@ -1,31 +1,56 @@
-name: Generate Contribution Snake
+
+name: Update profile stats
+
 on:
-  # Run automatically every 12 hours
   schedule:
-    - cron: "0 */12 * * *"
-  # Allow manual execution from the Actions tab
+    - cron: "17 3 * * *"
   workflow_dispatch:
-  # Run on every push to the main branch
-  push:
-    branches:
-      - main
+
+permissions:
+  contents: write
+
+concurrency:
+  group: profile-stats
+  cancel-in-progress: true
+
 jobs:
-  generate:
-    permissions:
-      contents: write
+  update:
     runs-on: ubuntu-latest
-    timeout-minutes: 5
+
     steps:
-      - name: Generate dark-mode contribution snake SVG
-        uses: Platane/snk/svg-only@v3
+      - name: Check out profile repository
+        uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+
+      - name: Create output directory
+        run: mkdir -p profile
+
+      - name: Generate GitHub stats card
+        uses: stats-organization/github-readme-stats-action@e856fc8de9d7729b463c468911e232cfbdc3d55e
         with:
-          github_user_name: ${{ github.repository_owner }}
-          outputs: |
-            dist/github-contribution-grid-snake-dark.svg?palette=github-dark
-      - name: Deploy snake SVG to output branch
-        uses: crazy-max/ghaction-github-pages@v3.1.0
+          card: stats
+          options: username=${{ github.repository_owner }}&show_icons=true&hide_rank=true&hide_border=true&title_color=F7768E&icon_color=BB9AF7&text_color=C0CAF5&bg_color=16161E&include_all_commits=true&count_private=true
+          path: profile/stats.svg
+          token: ${{ secrets.GH_STATS_TOKEN }}
+          fail_on_error: true
+          
+      - name: Generate top languages card
+        uses: stats-organization/github-readme-stats-action@e856fc8de9d7729b463c468911e232cfbdc3d55e
         with:
-          target_branch: output
-          build_dir: dist
-        env:
-          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          card: top-langs
+          options: username=${{ github.repository_owner }}&layout=compact&hide_border=true&title_color=F7768E&text_color=C0CAF5&bg_color=16161E&langs_count=8&count_private=true&hide=jupyter%20notebook,php,scss,css,pug
+          path: profile/top-langs.svg
+          token: ${{ secrets.GH_STATS_TOKEN }}
+          fail_on_error: true
+
+
+      - name: Commit updated cards
+        run: |
+          if [ -z "$(git status --porcelain -- profile/stats.svg profile/top-langs.svg)" ]; then
+            exit 0
+          fi
+
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add profile/stats.svg profile/top-langs.svg
+          git commit -m "chore: update profile stats"
+          git push
